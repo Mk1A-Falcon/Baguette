@@ -89,7 +89,7 @@ app.message(/Mk1A/i, async ({message,say}) => {
   try {
     if (message.subtype === 'bot_message') return; /// code line copied from Gemini(ai) to prevent relooping between bots
     await say ({ //so say is for app.messages mhmm goog
-      text: "Did someone call for a *FRESH BAGUETTE?* :frenchparrot:\nCC <@U0AE3R4FR3R>",
+      text: "Did someone call for a *FRESH BAGUETTE?* :frenchparrot:\nCC <@U0CDV550D26>",
       thread_ts : message.ts, 
     })
   }
@@ -114,7 +114,7 @@ try {
   catch(err) {
     console.error(err);
     await respond ({
-      text: `AWW MAN how am I supposed to get my motivation now :sad-pf:\n Error fetching quote :pf:`
+      text: `AWW MAN how am I supposed to get my motivation now :sad-pf:\nError fetching quote :pf:`
     })
   }
 
