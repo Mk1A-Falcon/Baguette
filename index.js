@@ -121,6 +121,8 @@ try {
 });
 
 
+// ai capabilities from here-
+
 (async () => {
   await app.start();
   console.log ("bot is up");
