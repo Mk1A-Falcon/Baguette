@@ -1,7 +1,7 @@
 require("dotenv").config();
 const axios = require("axios");
 
-const { OpenRouter } = require("openrouter/sdk");   // read the documentation here https://docs.ai.hackclub.com/
+const { OpenRouter } = require("@openrouter/sdk");   // read the documentation here https://docs.ai.hackclub.com/
 
 const { App } = require("@slack/bolt")
 
