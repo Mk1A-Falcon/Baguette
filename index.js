@@ -1,12 +1,19 @@
 require("dotenv").config();
 const axios = require("axios");
 
+const { OpenRouter } = require("openrouter/sdk");   // read the documentation here https://docs.ai.hackclub.com/
+
 const { App } = require("@slack/bolt")
 
 const app = new App({
   token: process.env.SLACK_BOT_TOKEN,
   appToken: process.env.SLACK_APP_TOKEN,
   socketMode: true
+});
+
+const hcai = new OpenRouter({
+  apiKey: process.env.HCAI_API_KEY,
+  serverURL: "https://ai.hackclub.com/proxy/v1"
 });
 
 app.command("/baguette-ping", async ({command,ack,respond}) => {
