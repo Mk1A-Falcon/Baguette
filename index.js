@@ -83,13 +83,13 @@ app.event('member_joined_channel', async ({event, client}) =>{
     channel :event.channel,
     text : `:SIREN1: *WELCOME TO THE CHANNEL* <@${event.user}> :RAHH::siren1:\n*Prepare to be disappointed* :omgg2: Also Join :shard:<#C0BBY3B43EJ> while you're at it :constipation:\nCC <@U0AE3R4FR3R>`
   })}
-})
+});
 
 app.message(/Mk1A/i, async ({message,say}) => {
   try {
     if (message.subtype === 'bot_message') return; /// code line copied from Gemini(ai) to prevent relooping between bots
     await say ({ //so say is for app.messages mhmm goog
-      text: "Did someone call for a *FRESH BAGUETTE?* :frenchparrot:\nCC <@U0CDV550D26>",
+      text: "Did someone call for a *FRESH BAGUETTE?* :frenchparrot:",
       thread_ts : message.ts, 
     })
   }
@@ -104,7 +104,7 @@ app.message(/Mk1A/i, async ({message,say}) => {
 app.command("/baguette-quote", async ({command,ack,respond})  => {
   await ack()
 try {
-  const response = await axios.get("https://zenquotes.io/api/today");
+  const response = await axios.get("https://zenquotes.io/api/random");    
   const quote = response.data[0]; //since it's a array https://docs.zenquotes.io/zenquotes-documentation/
   await respond ({
     text : `${quote.q} \nBy ${quote.a}`,
