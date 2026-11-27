@@ -5,6 +5,7 @@ const { OpenRouter } = require("@openrouter/sdk");   // read the documentation h
 
 const { App } = require("@slack/bolt")
 
+// Actual connection from here->
 const app = new App({
   token: process.env.SLACK_BOT_TOKEN,
   appToken: process.env.SLACK_APP_TOKEN,
@@ -15,6 +16,9 @@ const hcai = new OpenRouter({
   apiKey: process.env.HCAI_API_KEY,
   serverURL: "https://ai.hackclub.com/proxy/v1"
 });
+
+
+//Commands from here->
 
 app.command("/baguette-ping", async ({command,ack,respond}) => {
   const start = Date.now();

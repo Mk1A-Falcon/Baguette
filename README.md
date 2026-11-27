@@ -21,8 +21,9 @@ The bot is hosted on [NEST](https://nest.hackclub.com/) and runs 24/7!
 ## To run it locally-
 + Navigate to the directory in which you want to host it and run-  
 "git clone https://github.com/Mk1A-Falcon/Baguette.git"
-+ Run ```npm install``` to check for updates in dependencies.
++ Run ```npm install``` to check for updates and dependencies.
 + Follow and input the api Keys accordingly in a seperate .env file as referred to as in the .env.example file.
++ Run ```node index.js```
 
 
 Anyways, Thanks for reading this README :)
