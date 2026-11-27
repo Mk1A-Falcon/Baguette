@@ -3,6 +3,8 @@ const axios = require("axios");
 
 const { OpenRouter } = require("@openrouter/sdk");   // read the documentation here https://docs.ai.hackclub.com/
 
+const { GoogleGenAi } = require("@google/genai");    // read the documentation here https://aistudio.google.com/docs/api-key?codelanguage=javascript
+
 const { App } = require("@slack/bolt")
 
 // Actual connection from here->
