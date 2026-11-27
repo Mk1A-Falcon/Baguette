@@ -25,6 +25,28 @@ const geminiai = new GoogleGenAi({
 
 //Commands from here->
 
+async function gemaicall(model,prompt,systeminstructions) {
+  const output = await geminiai.models.generateContent ({
+    model: model,
+    contents: prompt,
+    config: {
+      systeminstructions : systeminstructions
+    }
+  });
+};
+
+// https://docs.ai.hackclub.com/api/chat-completions.html#example-request
+async function hcaicall(model,prompt,systeminstructions) {
+  const output =  await hcai.chat.send({
+    model: model,
+    messages: [
+      { role : "system", content : systeminstructions},
+      { role : "user", content: prompt}
+    ],
+    stream: false,                    // what this line does is sends the whole message at once rather than sending it in bits as the case with chatbots and stuff
+  })
+};
+
 app.command("/baguette-ping", async ({command,ack,respond}) => {
   const start = Date.now();
   await ack();
@@ -53,7 +75,7 @@ app.command("/baguette-flip", async ({command,ack,respond}) => {
 app.command("/baguette-customs-incident", async ({command,ack,respond}) => {
   await ack();
   await respond ({
-    text: `On the unsuspecting night of 25th September, 2026\nA dumbass with little help from @ayesha bought keycaps for 50 stardust.\n Little did he know that those keycaps were 300$ amounting to over 190$ in customs :sonbaby-anim:\n Legends say The baguette still awaits his parcel...`,
+    text: `On the unsuspecting night of 25th September, 2026\nA dumbass with little help from @ayesha bought keycaps for 50 stardust.\nLittle did he know that those keycaps were 300$ amounting to over 190$ in customs :sonbaby-anim:\nLegends say The baguette still awaits his parcel...\n\nUpdate: It arrived and only cost 22$ in customs :3c: (I still declined it though :shrug3d:)`,
     response_type : "in_channel"
   });
 });
@@ -101,6 +123,7 @@ app.event('member_joined_channel', async ({event, client}) =>{
   })}
 });
 
+// Automated message that sends when someone types Mk1A irrespective of what case or position it is in! (it pinged me earlier gng I had to fix it)
 app.message(/Mk1A/i, async ({message,say}) => {
   try {
     if (message.subtype === 'bot_message') return; /// code line copied from Gemini(ai) to prevent relooping between bots
@@ -138,6 +161,10 @@ try {
 
 
 // ai capabilities from here-
+app.event("app_mention", async ({ event,client,say }) => {
+  const prompt = event.text.replace(/<@[^>]+>/g, " ").trim(); //what this line does is strips the @app_slackbot_id mention from the prompt. This is like a industry standard or smth? I just got it from a random repo and have also used it in @lackbot too
+
+});
 
 (async () => {
   await app.start();
