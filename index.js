@@ -7,7 +7,7 @@ const { GoogleGenAi } = require("@google/genai");    // read the documentation h
 
 const { App } = require("@slack/bolt")
 
-// Actual connection from here->
+// Actual connections from here->
 const app = new App({
   token: process.env.SLACK_BOT_TOKEN,
   appToken: process.env.SLACK_APP_TOKEN,
@@ -19,6 +19,9 @@ const hcai = new OpenRouter({
   serverURL: "https://ai.hackclub.com/proxy/v1"
 });
 
+const geminiai = new GoogleGenAi({
+  apiKey: process.env.GEMINI_API_KEY,
+});
 
 //Commands from here->
 
