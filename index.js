@@ -30,7 +30,7 @@ async function gemaicall(model,prompt,systeminstructions) {
     model: model,
     contents: prompt,
     config: {
-      systeminstructions : systeminstructions
+      systemInstructions : systeminstructions
     }
   });
 
@@ -48,7 +48,7 @@ async function hcaicall(model,prompt,systeminstructions) {
     stream: false,                    // what this line does is sends the whole message at once rather than sending it in bits as the case with chatbots and stuff
   })
 
-  return output.text;   // Added in commit uhh Idk just search it ig
+  return output.text;   // Added in commit uhh Idk just search it ig (db92eb4)
 };
 
 app.command("/baguette-ping", async ({command,ack,respond}) => {
