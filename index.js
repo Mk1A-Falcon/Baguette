@@ -33,6 +33,8 @@ async function gemaicall(model,prompt,systeminstructions) {
       systeminstructions : systeminstructions
     }
   });
+
+  return output.text;   // Wow I forgot we had to return stuff in functions :igb:
 };
 
 // https://docs.ai.hackclub.com/api/chat-completions.html#example-request
@@ -45,6 +47,8 @@ async function hcaicall(model,prompt,systeminstructions) {
     ],
     stream: false,                    // what this line does is sends the whole message at once rather than sending it in bits as the case with chatbots and stuff
   })
+
+  return output.text;   // Added in commit uhh Idk just search it ig
 };
 
 app.command("/baguette-ping", async ({command,ack,respond}) => {
@@ -163,7 +167,7 @@ try {
 // ai capabilities from here-
 app.event("app_mention", async ({ event,client,say }) => {
   const prompt = event.text.replace(/<@[^>]+>/g, " ").trim(); //what this line does is strips the @app_slackbot_id mention from the prompt. This is like a industry standard or smth? I just got it from a random repo and have also used it in @lackbot too
-
+  
 });
 
 (async () => {
