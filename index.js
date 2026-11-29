@@ -5,7 +5,8 @@ const { OpenRouter } = require("@openrouter/sdk");   // read the documentation h
 
 const { GoogleGenAi } = require("@google/genai");    // read the documentation here https://aistudio.google.com/docs/api-key?codelanguage=javascript
 
-const { App } = require("@slack/bolt")
+const { App } = require("@slack/bolt");
+const { systemOneCreate } = require("@openrouter/sdk/funcs/systemOneCreate.js");
 
 // Actual connections from here->
 const app = new App({
@@ -146,13 +147,13 @@ app.message(/Mk1A/i, async ({message,say}) => {
 
 app.command("/baguette-quote", async ({command,ack,respond})  => {
   await ack()
-try {
-  const response = await axios.get("https://zenquotes.io/api/random");    
-  const quote = response.data[0]; //since it's a array https://docs.zenquotes.io/zenquotes-documentation/
-  await respond ({
-    text : `${quote.q} \nBy ${quote.a}`,
-    response_type : "in_channel"
-  });
+  try {
+    const response = await axios.get("https://zenquotes.io/api/random");    
+    const quote = response.data[0]; //since it's a array https://docs.zenquotes.io/zenquotes-documentation/
+    await respond ({
+      text : `${quote.q} \nBy ${quote.a}`,
+      response_type : "in_channel"
+    });
   }
   catch(err) {
     console.error(err);
@@ -168,6 +169,27 @@ try {
 app.event("app_mention", async ({ event,client,say }) => {
   const prompt = event.text.replace(/<@[^>]+>/g, " ").trim(); //what this line does is strips the @app_slackbot_id mention from the prompt. This is like a industry standard or smth? I just got it from a random repo and have also used it in @lackbot too
   
+});
+
+app.command("/baguette-ai", async({command,ack,respond}) => {
+  await ack();
+  const prompt = command.text; // Anything written after the command is "command.text" if we were to use something which uses more than one reference(argument) then we split this part
+  if (prompt.trim()==="") {
+    await respond ({
+      text: `Please _*provide a argument*_ or _*query*_ to process :happy_ping_sock:`
+    });
+  }
+  else {
+    try {
+      hcaicall("Gpt-6-Luna",prompt,systeminstructions)
+    }
+    catch {
+      await respond ({
+        text: `_*Gpt-6 Luna*_ failed :3d-sad-emoji:, switching to _*Haiku 5.5*_ :happy_ping_sock:`
+      });
+      hcaicall("Haiku 5.5", prompt,(systeminstructions + `Currently being used model is HAIKU 5.5`))
+    }
+  };
 });
 
 (async () => {
