@@ -182,6 +182,7 @@ app.event("app_mention", async ({ event,client,say }) => {
 app.command("/baguette-ai", async({command,ack,respond}) => {
   await ack();
   const prompt = command.text;    // Anything written after the command is "command.text" if we were to use something which uses more than one reference(argument) then we split this part
+  let responses;
 
   await respond({                 // sends a basic confirmation that the app is working/ has registered the command
     text: `:happy_ping_sock:`
@@ -240,6 +241,7 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
   };
 });
 
+// Ahh the bottom stuff I have no idea what it does but the guide stated it as necessary so...
 (async () => {
   await app.start();
   console.log ("bot is up");
