@@ -167,7 +167,7 @@ app.command("/baguette-quote", async ({command,ack,respond})  => {
 // ai capabilities from here-
 
 // find all models from hcai here- https://ai.hackclub.com/models
-//
+// find all models from googleaistudio here- https://aistudio.google.com/docs/models/
 
 app.event("app_mention", async ({ event,client,say }) => {
   const prompt = event.text.replace(/<@[^>]+>/g, " ").trim(); //what this line does is strips the @app_slackbot_id mention from the prompt. This is like a industry standard or smth? I just got it from a random repo and have also used it in @lackbot too
@@ -178,7 +178,12 @@ app.event("app_mention", async ({ event,client,say }) => {
 
 app.command("/baguette-ai", async({command,ack,respond}) => {
   await ack();
-  const prompt = command.text; // Anything written after the command is "command.text" if we were to use something which uses more than one reference(argument) then we split this part
+  const prompt = command.text;    // Anything written after the command is "command.text" if we were to use something which uses more than one reference(argument) then we split this part
+
+  await respond({                 // sends a basic confirmation that the app is working/ has registered the command
+    text: `:happy_ping_sock:`
+  })
+
   if (prompt.trim()==="") {       // .trim basically trims all whitespaces i.e. space/tab/anythign around a text and if "  " type string is present it just gets trimmed
     await respond ({
       text: `Please _*provide a argument*_ or _*query*_ to process :happy_ping_sock:`
@@ -204,13 +209,24 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
        }
        catch {
         responses = await hcaicall("openai/gpt-6.2-astra", prompt,(systeminstructions + `Currently being used MODEL IS GPT-6.2-ASTRA ABSOULTE PEAK BTW`));
+        await respond({
+          text: `_*Claude-Haiku (uwu) 5.5*_ failed :wtf:, switching to _*GPT 6.2 ASTRA*_ :fear-cat:`
+        });
+        await respond({
+          text: responses
+        });
        }
       }
       catch {   // https://aistudio.google.com/docs/models/gemini-3.5-flash-lite
-        responses = await gemaicall("gemini-3.5-flash-lite", prompt,(systeminstructions + `Currently being used model is Gemini 3.5 Flash Lite.`))
+        responses = await gemaicall("gemini-3.5-flash-lite", prompt,(systeminstructions + `Currently being used model is Gemini 3.5 Flash Lite.`));
+        await respond ({
+          text: 'Looks like HCAI is out of money again :loll: Anyways switching to Gemini_*(3.5 Flash Lite)*_ :constipation:'
+        });
+        await respond ({
+          text: responses,
+        })
       }
     }
-
   };
 });
 
