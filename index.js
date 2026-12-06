@@ -219,13 +219,20 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
        }
       }
       catch {   // https://aistudio.google.com/docs/models/gemini-3.5-flash-lite
-        responses = await gemaicall("gemini-3.5-flash-lite", prompt,(systeminstructions + `Currently being used model is Gemini 3.5 Flash Lite.`));
-        await respond ({
-          text: 'Looks like HCAI is out of money again :loll: Anyways switching to Gemini_*(3.5 Flash Lite)*_ :constipation:'
-        });
-        await respond ({
-          text: responses,
-        })
+        try {
+          responses = await gemaicall("gemini-3.5-flash-lite", prompt,(systeminstructions + `Currently being used model is Gemini 3.5 Flash Lite.`));
+          await respond ({
+            text: 'Looks like HCAI is out of money again :loll: Anyways switching to Gemini_*(3.5 Flash Lite)*_ :constipation:'
+          });
+          await respond ({
+            text: responses,
+          })
+          }
+        catch{
+          await respond ({
+            text: `:pf: I dont even know how you managed to fail both hcai and google at the same time :igb:\n\nJust go to chatgpt or smth.`
+          });
+        };
       }
     }
   };
