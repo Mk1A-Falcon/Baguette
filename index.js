@@ -40,13 +40,15 @@ async function gemaicall(model,prompt,systeminstructions) {
 // https://docs.ai.hackclub.com/api/chat-completions.html#example-request
 async function hcaicall(model,prompt,systeminstructions) {
   const output =  await hcai.chat.send({
+    chatRequest : {
     model: model,
     messages: [
       { role : "system", content : systeminstructions},
       { role : "user", content: prompt}
     ],
-    stream: false,                    // what this line does is sends the whole message at once rather than sending it in bits as the case with chatbots and stuff
-  })
+    stream: false,
+    }                    // what this line does is sends the whole message at once rather than sending it in bits as the case with chatbots and stuff
+  });
 
   return output.choices[0].message.content;   // Added in commit uhh Idk just search it ig (db92eb4)
 };
