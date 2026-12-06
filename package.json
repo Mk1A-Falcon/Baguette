@@ -19,6 +19,7 @@
   },
   "allowScripts": {
     "@openrouter/sdk@1.5.142": true,
-    "@google/genai@3.6.1": true
+    "@google/genai@3.6.1": true,
+    "protobufjs@7.6.6": true
   }
 }
