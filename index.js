@@ -3,10 +3,9 @@ const axios = require("axios");
 
 const { OpenRouter } = require("@openrouter/sdk");   // read the documentation here https://docs.ai.hackclub.com/
 
-const { GoogleGenAi } = require("@google/genai");    // read the documentation here https://aistudio.google.com/docs/api-key?codelanguage=javascript
+const { GoogleGenAI } = require("@google/genai");    // read the documentation here https://aistudio.google.com/docs/api-key?codelanguage=javascript
 
 const { App } = require("@slack/bolt");
-const { systemOneCreate } = require("@openrouter/sdk/funcs/systemOneCreate.js");
 
 // Actual connections from here->
 const app = new App({
@@ -20,7 +19,7 @@ const hcai = new OpenRouter({
   serverURL: "https://ai.hackclub.com/proxy/v1"
 });
 
-const geminiai = new GoogleGenAi({
+const geminiai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
 
@@ -31,7 +30,7 @@ async function gemaicall(model,prompt,systeminstructions) {
     model: model,
     contents: prompt,
     config: {
-      systemInstructions : systeminstructions
+      systemInstruction : systeminstructions
     }
   });
 
@@ -49,7 +48,7 @@ async function hcaicall(model,prompt,systeminstructions) {
     stream: false,                    // what this line does is sends the whole message at once rather than sending it in bits as the case with chatbots and stuff
   })
 
-  return output.text;   // Added in commit uhh Idk just search it ig (db92eb4)
+  return output.choice[0].message.content;   // Added in commit uhh Idk just search it ig (db92eb4)
 };
 
 app.command("/baguette-ping", async ({command,ack,respond}) => {
@@ -166,29 +165,52 @@ app.command("/baguette-quote", async ({command,ack,respond})  => {
 
 
 // ai capabilities from here-
+
+// find all models from hcai here- https://ai.hackclub.com/models
+//
+
 app.event("app_mention", async ({ event,client,say }) => {
   const prompt = event.text.replace(/<@[^>]+>/g, " ").trim(); //what this line does is strips the @app_slackbot_id mention from the prompt. This is like a industry standard or smth? I just got it from a random repo and have also used it in @lackbot too
   
 });
 
+
+
 app.command("/baguette-ai", async({command,ack,respond}) => {
   await ack();
   const prompt = command.text; // Anything written after the command is "command.text" if we were to use something which uses more than one reference(argument) then we split this part
-  if (prompt.trim()==="") {
+  if (prompt.trim()==="") {       // .trim basically trims all whitespaces i.e. space/tab/anythign around a text and if "  " type string is present it just gets trimmed
     await respond ({
       text: `Please _*provide a argument*_ or _*query*_ to process :happy_ping_sock:`
     });
   }
   else {
     try {
-      hcaicall("Gpt-6-Luna",prompt,systeminstructions)
+      responses = await hcaicall("openai/gpt-6-luna-pro",prompt, (systeminstructions + `currently being used model is GPT-6-LUNA-PRO`)); // https://ai.hackclub.com/models/openai/gpt-6-luna-pro
+      await respond({
+        text: responses,
+      });
     }
     catch {
-      await respond ({
-        text: `_*Gpt-6 Luna*_ failed :3d-sad-emoji:, switching to _*Haiku 5.5*_ :happy_ping_sock:`
-      });
-      hcaicall("Haiku 5.5", prompt,(systeminstructions + `Currently being used model is HAIKU 5.5`))
+      try {
+        try {
+        responses = await hcaicall("anthropic/claude-haiku-5.5", prompt,(systeminstructions + `Currently being used model is HAIKU 5.5`));
+        await respond ({
+          text: `_*Gpt-6 Luna*_ failed :3d-sad-emoji:, switching to _*Haiku 5.5*_ :happy_ping_sock:`
+        });
+        await respond({
+          text: responses,
+        });
+       }
+       catch {
+        responses = await hcaicall("openai/gpt-6.2-astra", prompt,(systeminstructions + `Currently being used MODEL IS GPT-6.2-ASTRA ABSOULTE PEAK BTW`));
+       }
+      }
+      catch {   // https://aistudio.google.com/docs/models/gemini-3.5-flash-lite
+        responses = await gemaicall("gemini-3.5-flash-lite", prompt,(systeminstructions + `Currently being used model is Gemini 3.5 Flash Lite.`))
+      }
     }
+
   };
 });
 
