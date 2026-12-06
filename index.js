@@ -48,7 +48,7 @@ async function hcaicall(model,prompt,systeminstructions) {
     stream: false,                    // what this line does is sends the whole message at once rather than sending it in bits as the case with chatbots and stuff
   })
 
-  return output.choice[0].message.content;   // Added in commit uhh Idk just search it ig (db92eb4)
+  return output.choices[0].message.content;   // Added in commit uhh Idk just search it ig (db92eb4)
 };
 
 app.command("/baguette-ping", async ({command,ack,respond}) => {
@@ -104,16 +104,17 @@ app.command("/baguette-help", async ({command,ack,respond}) => {
 
 app.command("/baguette-dog", async ({command,ack,respond}) => {
   await ack();
-  const response = await axios.get("https://dog.ceo/api/breeds/image/random");
+  
   try {
-  await respond ({
-    blocks: [{
-      type: 'image',
-      image_url: response.data.message,
-      alt_text: 'a random dog'
-    }
-  ]
-  }); }
+    const response = await axios.get("https://dog.ceo/api/breeds/image/random");
+    await respond ({
+      blocks: [{
+        type: 'image',
+        image_url: response.data.message,
+        alt_text: 'a random dog'
+      }]
+    });
+  }
   catch(err) {
     console.error(err);
     await respond ({text: `Failed to fetch one :( Looks like even the dogs are angry.`})
@@ -145,7 +146,7 @@ app.message(/Mk1A/i, async ({message,say}) => {
 });
 
 app.command("/baguette-quote", async ({command,ack,respond})  => {
-  await ack()
+  await ack();
   try {
     const response = await axios.get("https://zenquotes.io/api/random");    
     const quote = response.data[0]; //since it's a array https://docs.zenquotes.io/zenquotes-documentation/
