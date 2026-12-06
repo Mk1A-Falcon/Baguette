@@ -95,7 +95,7 @@ app.command("/baguette-help", async ({command,ack,respond}) => {
         /baguette-dog : Fetches an image from the Dog.ceo API.
         /baguette-help : The help command for @Baguette slackbot (current occurence)
         /baguette-flip : Randomly flips a coin! (in_channel)
-        /baguette-quote : Expels out the quote of the day! (in_channel)
+        /baguette-quote : Expels out a random quote! (in_channel)
       2. Joke Commands- 
         /baguette-customs-incident : Tells the lore behind the customs...
       EVENTS:
@@ -150,7 +150,7 @@ app.message(/Mk1A/i, async ({message,say}) => {
 app.command("/baguette-quote", async ({command,ack,respond})  => {
   await ack();
   try {
-    const response = await axios.get("https://zenquotes.io/api/random");    
+    const response = await axios.get("https://zenquotes.io/api/random/");    
     const quote = response.data[0]; //since it's a array https://docs.zenquotes.io/zenquotes-documentation/
     await respond ({
       text : `${quote.q} \nBy ${quote.a}`,
