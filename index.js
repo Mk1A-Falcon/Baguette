@@ -1,11 +1,12 @@
 require("dotenv").config();
 const axios = require("axios");
 
+
 const { OpenRouter } = require("@openrouter/sdk");   // read the documentation here https://docs.ai.hackclub.com/
 
 const { GoogleGenAI } = require("@google/genai");    // read the documentation here https://aistudio.google.com/docs/api-key?codelanguage=javascript
 
-const { App } = require("@slack/bolt");
+const { App } = require("@slack/bolt");              // read the documentation ere oui oui
 
 // Actual connections from here->
 const app = new App({
@@ -140,12 +141,29 @@ app.message(/Mk1A/i, async ({message,say}) => {
     })
   }
   catch(err) { // I realized err can be any string Ig but it's alr
-    console.error(err)
+    console.error(err);
     await say ({
       text : "Aww man I can't ping baguette now :3d-sad-emoji:"
     })
   }
 });
+
+  app.message(/output/i, async ({message,say}) => {     // its a running joke in #ship-talkers lmao
+    try{
+      if (message.subtype === `bot_message`) return;
+      await say ({
+        text: `https://hackclub.slack.com/archives/C07TCQ45NTS/p1790691255153049`,
+        thread_ts : message.ts,
+      })
+    }
+    catch(err) {
+      console.log(err);
+      await say ({
+        text : `Aww man no output? :3d-sad-emoji:`,
+        thread_ts : message.ts,
+      });
+    }
+  });
 
 app.command("/baguette-quote", async ({command,ack,respond})  => {
   await ack();
@@ -200,7 +218,7 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
         text: responses,
       });
     }
-    catch {
+    catch (err) {
       try {
         try {
         responses = await hcaicall("anthropic/claude-haiku-5.5", prompt,(systeminstructions + `Currently being used model is HAIKU 5.5`));
@@ -211,7 +229,7 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
           text: responses,
         });
        }
-       catch {
+       catch (err) {
         responses = await hcaicall("openai/gpt-6.2-astra", prompt,(systeminstructions + `Currently being used MODEL IS GPT-6.2-ASTRA ABSOULTE PEAK BTW`));
         await respond({
           text: `_*Claude-Haiku (uwu) 5.5*_ failed :wtf:, switching to _*GPT 6.2 ASTRA*_ :fear-cat:`
@@ -221,7 +239,7 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
         });
        }
       }
-      catch {   // https://aistudio.google.com/docs/models/gemini-3.5-flash-lite
+      catch (err) {   // https://aistudio.google.com/docs/models/gemini-3.5-flash-lite
         try {
           responses = await gemaicall("gemini-3.5-flash-lite", prompt,(systeminstructions + `Currently being used model is Gemini 3.5 Flash Lite.`));
           await respond ({
@@ -231,7 +249,7 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
             text: responses,
           })
           }
-        catch{
+        catch (err) {
           await respond ({
             text: `:pf: I dont even know how you managed to fail both hcai and google at the same time :igb:\n\nJust go to chatgpt or smth.`
           });
