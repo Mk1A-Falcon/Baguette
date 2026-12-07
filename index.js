@@ -1,6 +1,7 @@
 require("dotenv").config();
 const axios = require("axios");
 
+const { systeminstructions} = require("./config.js");
 
 const { OpenRouter } = require("@openrouter/sdk");   // read the documentation here https://docs.ai.hackclub.com/
 
