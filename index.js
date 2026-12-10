@@ -193,7 +193,15 @@ app.command("/baguette-quote", async ({command,ack,respond})  => {
 
 app.event("app_mention", async ({ event,client,say }) => {
   const prompt = event.text.replace(/<@[^>]+>/g, " ").trim(); //what this line does is strips the @app_slackbot_id mention from the prompt. This is like a industry standard or smth? I just got it from a random repo and have also used it in @lackbot too
-  
+  const thread_ts = event.thread_ts;
+  try {
+    await client.chat.postEphemeral({
+
+    });
+  }
+  catch {
+    
+  }
 });
 
 
