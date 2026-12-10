@@ -14,6 +14,6 @@ db.exec(`
   channel_id TEXT,
   user_id TEXT,
   memory TEXT,
-  created_at TEXT,         
+  created_at TEXT        
   )`  
 );
