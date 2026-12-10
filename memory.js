@@ -7,7 +7,7 @@ const db = new DatabaseSync(          // creating it at the same root level as t
 );
 
 // if you are new to sql I would highly recommend https://www.geeksforgeeks.org/sql-database/ cause I even used it for My CS stream lol.
-// one quirk in SQlite is that char(n)/varchar(n) IS JUST "text", WHY
+// one quirk in SQlite is that char(n)/varchar(n) IS JUST "text", WHY WHY DOES IT NOT HAVE DATE WHAAAAA
 db.exec(`     
   CREATE TABLE IF NOT EXISTS memories (
   id INTEGER PRIMARY KEY,

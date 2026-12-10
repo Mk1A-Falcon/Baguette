@@ -196,8 +196,20 @@ app.event("app_mention", async ({ event,client,say }) => {
   const thread_ts = event.thread_ts;
   try {
     await client.chat.postEphemeral({
-
+      text: `:black-hole: better than lackbot btw :cat_laugh:`,
+      channel: event.channel,
+      user: event.user,
+      thread_ts: thread_ts
     });
+    
+    if (prompt === "") {
+      await say({
+        text: "_Hii_ :hii: whassup :3c:"
+      });
+    }
+    else {
+      
+    };
   }
   catch {
     
