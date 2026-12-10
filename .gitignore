@@ -1,2 +1,9 @@
 .env
 node_modules
+
+# config files like system prompts and admin management-
+config.js
+
+# memory files like database structures and tables-
+memory.db
+memory.db-*
