@@ -51,3 +51,8 @@ function gitmemory(user_id) { // in python you usally write the whole query in o
 
   return output;    // ball required (read the index.js lmao)
 }
+
+module.exports = {
+  savememory,
+  gitmemory
+};
