@@ -3,6 +3,8 @@ const axios = require("axios");
 
 const { systeminstructions} = require("./config.js");
 
+const { savememory, gitmemory, deletememory }  = require("./memory.js");
+
 const { OpenRouter } = require("@openrouter/sdk");   // read the documentation here https://docs.ai.hackclub.com/
 
 const { GoogleGenAI } = require("@google/genai");    // read the documentation here https://aistudio.google.com/docs/api-key?codelanguage=javascript
