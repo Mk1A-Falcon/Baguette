@@ -2,6 +2,6 @@ const systeminstructions = `Insert Text Content here, You may use this part to e
 
 
 
-modules.export{
+modules.exports = {
   systeminstructions
 };

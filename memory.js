@@ -1,3 +1,5 @@
+// this file is heavily commented because this is my first time doing database connectivity without python! (that too on js :eww:)
+// NO this aint ai :<
 // https://nodejs.org/download/release/v26.2.0/docs/api/sqlite.html
 const {DatabaseSync} = require("node:sqlite");
 const path = require("node:path");
@@ -8,6 +10,7 @@ const db = new DatabaseSync(          // creating it at the same root level as t
 
 // if you are new to sql I would highly recommend https://www.geeksforgeeks.org/sql-database/ cause I even used it for My CS stream lol.
 // one quirk in SQlite is that char(n)/varchar(n) IS JUST "text", WHY WHY DOES IT NOT HAVE DATE WHAAAAA
+// TABLE CREATION
 db.exec(`     
   CREATE TABLE IF NOT EXISTS memories (
   id INTEGER PRIMARY KEY,
@@ -17,3 +20,13 @@ db.exec(`
   created_at TEXT        
   )`  
 );
+
+// so 2 things are used here- db.prepare and db.exec(which we did earlier)
+// basically db.prepare is kinda like a function in which we can give our positional arguments too!
+// INSERTION
+function savememory(channel_id,user_id,memory) {
+  const statement = db.prepare(
+    `INSERT INTO memories (channel_id, user_id, memory, created_at)
+    VALUES (?, ?, ?, ?)`
+  )
+}
