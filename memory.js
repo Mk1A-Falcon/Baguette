@@ -34,9 +34,20 @@ function savememory(channel_id,user_id,memory) {  // we are specifying what we a
     channel_id,
     user_id,
     memory,
-    new Date().toISOString      // I did google on how to get this affect so Idont really know what it does lol (gets the date of entry/function calling)
+    new Date().toISOString()      // I did google on how to get this affect so Idont really know what it does lol (gets the date of entry/function calling)
   )
 
   return result;    // .run() not only runs the sql but also results an dictionary too (idk what that is called in js)
 };
 
+function gitmemory(user_id) { // in python you usally write the whole query in one line so this is kinda bugging for me lol
+  const statement = db.prepare(`    
+    SELECT * FROM memories 
+    WHERE user_id = ?
+    ORDER BY id DESC
+  `)
+
+  const output = statement.all(user_id);
+
+  return output;    // ball required (read the index.js lmao)
+}
