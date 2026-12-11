@@ -199,12 +199,13 @@ app.event("app_mention", async ({ event,client,say }) => {
       text: `:black-hole: better than lackbot btw :cat_laugh:`,
       channel: event.channel,
       user: event.user,
-      thread_ts: thread_ts
+      thread_ts: message.ts
     });
     
     if (prompt === "") {
       await say({
-        text: "_Hii_ :hii: whassup :3c:"
+        text: "_Hii_ :hii: whassup :3c:",
+        thread_ts: message.ts
       });
     }
     else {
