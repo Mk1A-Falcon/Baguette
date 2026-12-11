@@ -24,9 +24,19 @@ db.exec(`
 // so 2 things are used here- db.prepare and db.exec(which we did earlier)
 // basically db.prepare is kinda like a function in which we can give our positional arguments too!
 // INSERTION
-function savememory(channel_id,user_id,memory) {
+function savememory(channel_id,user_id,memory) {  // we are specifying what we are inputting because we are not putting the index no (sqlite fills the primary key accordingly)
   const statement = db.prepare(
     `INSERT INTO memories (channel_id, user_id, memory, created_at)
     VALUES (?, ?, ?, ?)`
+  );
+
+  const result = statement.run(
+    channel_id,
+    user_id,
+    memory,
+    new Date().toISOString      // I did google on how to get this affect so Idont really know what it does lol (gets the date of entry/function calling)
   )
-}
+
+  return result;    // .run() not only runs the sql but also results an dictionary too (idk what that is called in js)
+};
+
