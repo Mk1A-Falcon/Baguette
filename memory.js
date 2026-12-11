@@ -52,7 +52,20 @@ function gitmemory(user_id) { // in python you usally write the whole query in o
   return output;    // ball required (read the index.js lmao)
 }
 
+function deletememory(user_id, id){
+  const statement = db.prepare(`
+    DELETE FROM memories
+    WHERE user_id = ?
+    AND id = ?
+  `)
+
+  const output = statement.run(user_id, id)
+
+  return output;
+};
+
 module.exports = {
   savememory,
-  gitmemory
+  gitmemory,
+  deletememory
 };
