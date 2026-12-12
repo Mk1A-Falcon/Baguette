@@ -311,13 +311,27 @@ app.command("/baguette-memories", async ({command,ack,respond}) => {
   await ack();
   
   const memories = gitmemory(command.user_id);
+  let idandmemories = "";
+
   for (const i of memories) {
     idandmemories += i.id + ": " + i.memory + "\n";
   }
 
-  await respond({
-    
-  })
+  if (memories.length === 0){
+    await respond({
+      text: `aww man :sadsip: I forgor who you are :cryin-anim:\n\n_Error : No record found out about user ${command.user_id}_ :3d-sad-emoji:`
+    })
+  }
+  else {
+    await respond({
+      text: `So far I have sold all this data about you to random third parties :thumbs-up:\n\n${idandmemories}`
+    });
+  };
+});
+
+app.command("/baguette-forget", async ({command,ack,respond}) => {
+  await ack();
+
 });
 
 
