@@ -307,7 +307,18 @@ app.command("/baguette-remember", async ({command,ack,respond}) => {
   }
 });
 
+app.command("/baguette-memories", async ({command,ack,respond}) => {
+  await ack();
+  
+  const memories = gitmemory(command.user_id);
+  for (const i of memories) {
+    idandmemories += i.id + ": " + i.memory + "\n";
+  }
 
+  await respond({
+    
+  })
+});
 
 
 
