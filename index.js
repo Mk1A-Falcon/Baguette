@@ -287,8 +287,8 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
 
 app.command("/baguette-remember", async ({command,ack,respond}) => {
   await ack();
-  const memoryto = command.text;
-  if (memoryto.trim()==="") {     // Same logic as the /bagutte-ai command
+  const memoryto = command.text.trim();
+  if (memoryto==="") {     // Same logic as the /bagutte-ai command
     await respond ({
       text : `:uuh: Sorry gng I dont really take in just nothing :tuff-minion:\n\n_Error: No memory TEXT specified. Memory is a NOT NULL degree._`
     });
@@ -301,8 +301,8 @@ app.command("/baguette-remember", async ({command,ack,respond}) => {
     );
     if (output.changes===1) {
       await respond ({
-        text: `Memory Inserted Succesfully!\n\nNew Memory added to user <@${command.user_id}> : "${memoryto}"`
-      })
+        text: `*Memory Inserted Succesfully!* :happi:\n\n_New Memory added to user_ <@${command.user_id}> : "${memoryto}"\n_Time to sell this data to third parties_ :thumbs-up:`
+      });
     };
   }
 });
