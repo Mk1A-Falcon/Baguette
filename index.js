@@ -290,8 +290,20 @@ app.command("/baguette-remember", async ({command,ack,respond}) => {
   const memoryto = command.text;
   if (memoryto.trim()==="") {     // Same logic as the /bagutte-ai command
     await respond ({
-      text : `:uuh: Sorry gng I dont really take in just nothing :tuff-minion:\n\n`
-    })
+      text : `:uuh: Sorry gng I dont really take in just nothing :tuff-minion:\n\n_Error: No memory TEXT specified. Memory is a NOT NULL degree._`
+    });
+  }
+  else {
+    const output = savememory(
+      command.channel_id,
+      command.user_id,
+      memoryto
+    );
+    if (output.changes===1) {
+      await respond ({
+        text: `Memory Inserted Succesfully!\n\nNew Memory added to user <@${command.user_id}> : "${memoryto}"`
+      })
+    };
   }
 });
 
