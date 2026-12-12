@@ -201,7 +201,7 @@ app.event("app_mention", async ({ event,client,say }) => {
       text: `:black-hole: better than lackbot btw :cat_laugh:`,
       channel: event.channel,
       user: event.user,
-      thread_ts: message.ts
+      thread_ts: event.ts
     });
     
     if (prompt === "") {
@@ -333,14 +333,25 @@ app.command("/baguette-forget", async ({command,ack,respond}) => {
   await ack();
   const id = Number(command.text.trim());   //Number is the int of js
 
-  if (!Number.isInteger(id) || id <= 0) {      // basically checks if id is integer OR id is negative and then runs "return" since those are invalid datatypes for the function
+  if (!Number.isInteger(id) || id <= 0) {      // basically checks if id is Not an integer OR id is negative and then runs "return" since those are invalid datatypes for the function
     await respond ({
       text: `Inputted Id number is not *A NUMBER* :ANGY: :cryin:\n\n*Hint:* _Check *id* of the memory you want to delete from */baguette-memories* and input that as a single Number with no spaces._`
     });
     return;
   };
 
-  const output = deletememory(command.user_id,id)
+  const output = deletememory(command.user_id,id);
+
+  if (output.changes === 1) {
+    await respond({
+      text : `I forgor :3d-sad-emoji:\n_The memory has been deleted_ :pf: Maybe the real memory was the friends we made along the way :peak:\n\n_Deleted Memory #${id}_ :o7:`
+    });
+  }
+  else {
+    await respond({
+      text : `:huh3d: Okay so it did not get deleted for some reason :uuh: dw it's safe here with me :thumbs-up: and the third parties ofc. :sillybleh:`
+    });
+  }
 });
 
 
