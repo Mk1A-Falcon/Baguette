@@ -226,7 +226,7 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
   const prompt = command.text;    // Anything written after the command is "command.text" if we were to use something which uses more than one reference(argument) then we split this part
   
   // ai part
-  const hugememorydump = "";
+  let hugememorydump = "";
   const memories = gitmemory(command.user_id);    // gitmemory returns a list that has dictionaries inside
   for (const i of memories) {                     // we gonna acess those dictionaries by iterating through the list And the dict at the same time
     hugememorydump += i.memory + "\n";            // here memory is a key value so i.memory is basically acesiing the "value' value of the key
