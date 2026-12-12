@@ -214,7 +214,7 @@ app.event("app_mention", async ({ event,client,say }) => {
       
     };
   }
-  catch {
+  catch (err) {
     
   }
 });
@@ -333,12 +333,13 @@ app.command("/baguette-forget", async ({command,ack,respond}) => {
   await ack();
   const id = Number(command.text.trim());   //Number is the int of js
 
-  if (Number.isInteger(id) || id <= 0) {      // basically checks if id is integer OR id is negative and then runs "return" since those are invalid datatypes for the function
+  if (!Number.isInteger(id) || id <= 0) {      // basically checks if id is integer OR id is negative and then runs "return" since those are invalid datatypes for the function
     await respond ({
       text: `Inputted Id number is not *A NUMBER* :ANGY: :cryin:\n\n*Hint:* _Check *id* of the memory you want to delete from */baguette-memories* and input that as a single Number with no spaces._`
     });
-    return
+    return;
   };
+
   const output = deletememory(command.user_id,id)
 });
 
