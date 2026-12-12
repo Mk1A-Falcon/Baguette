@@ -59,7 +59,7 @@ function deletememory(user_id, id){
     AND id = ?
   `)
 
-  const output = statement.run(user_id, id)
+  const output = statement.run(user_id, id);
 
   return output;
 };
