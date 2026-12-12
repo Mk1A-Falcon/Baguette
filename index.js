@@ -283,6 +283,23 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
   };
 });
 
+// Memory and stuff-
+
+app.command("/baguette-remember", async ({command,ack,respond}) => {
+  await ack();
+  const memoryto = command.text;
+  if (memoryto.trim()==="") {     // Same logic as the /bagutte-ai command
+    await respond ({
+      text : `:uuh: Sorry gng I dont really take in just nothing :tuff-minion:\n\n`
+    })
+  }
+});
+
+
+
+
+
+
 // Ahh the bottom stuff I have no idea what it does but the guide stated it as necessary so...
 (async () => {
   await app.start();
