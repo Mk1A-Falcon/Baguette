@@ -1,9 +1,9 @@
 require("dotenv").config();
-const axios = require("axios");
+const axios = require("axios");        // slack bot basic starter kit btw
 
-const { systeminstructions} = require("./config.js");
+const { systeminstructions} = require("./config.js");     // config instructions
 
-const { savememory, gitmemory, deletememory }  = require("./memory.js");
+const { savememory, gitmemory, deletememory }  = require("./memory.js");    // database functions
 
 const { OpenRouter } = require("@openrouter/sdk");   // read the documentation here https://docs.ai.hackclub.com/
 
@@ -224,7 +224,7 @@ app.event("app_mention", async ({ event,client,say }) => {
 app.command("/baguette-ai", async({command,ack,respond}) => {
   await ack();
   const prompt = command.text;    // Anything written after the command is "command.text" if we were to use something which uses more than one reference(argument) then we split this part
-  
+  let augmentedprompt = prompt;
   let responses;
 
   await respond({                 // sends a basic confirmation that the app is working/ has registered the command
@@ -251,7 +251,7 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
       The next prompt is the latest prompt asked by the user!
       ${prompt}
     `;
-    
+
     try {
       responses = await hcaicall("openai/gpt-6-luna-pro",augmentedprompt, (systeminstructions + `currently being used model is GPT-6-LUNA-PRO`)); // https://ai.hackclub.com/models/openai/gpt-6-luna-pro
       await respond({
@@ -277,7 +277,7 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
         await respond({
           text: responses
         });
-       }
+       };
       }
       catch (err) {   // https://aistudio.google.com/docs/models/gemini-3.5-flash-lite
         try {
@@ -356,18 +356,24 @@ app.command("/baguette-forget", async ({command,ack,respond}) => {
     return;
   };
 
-  const output = deletememory(command.user_id,id);
-
-  if (output.changes === 1) {
-    await respond({
-      text : `I forgor :3d-sad-emoji:\n_The memory has been deleted_ :pf: Maybe the real memory was the friends we made along the way :peak:\n\n_Deleted Memory #${id}_ :o7:`
-    });
+  try{
+    const output = deletememory(command.user_id,id);
+    if (output.changes === 1) {
+      await respond({
+        text : `I forgor :3d-sad-emoji:\n_The memory has been deleted_ :pf: Maybe the real memory was the friends we made along the way :peak:\n\n_Deleted Memory #${id}_ :o7:`
+      });
+    }
+    else {
+        await respond({
+          text : `:huh3d: Okay so it did not get deleted for some reason :uuh: dw it's safe here with me :thumbs-up: and the third parties ofc. :sillybleh:`
+        });
+    };
   }
-  else {
-    await respond({
-      text : `:huh3d: Okay so it did not get deleted for some reason :uuh: dw it's safe here with me :thumbs-up: and the third parties ofc. :sillybleh:`
+  catch (err) {
+    await respond ({
+      text : `<@U0CAY1S9B1N> had a error accesing the database :nooovanish:\n\nConsider contacting <@U0AE3R4FR3R> if you feel like this is a bug....`
     });
-  }
+  };
 });
 
 
