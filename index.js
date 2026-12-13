@@ -197,27 +197,36 @@ app.command("/baguette-quote", async ({command,ack,respond})  => {
 
 app.event("app_mention", async ({ event,client,say }) => {
   const prompt = event.text.replace(/<@[^>]+>/g, " ").trim(); //what this line does is strips the @app_slackbot_id mention from the prompt. This is like a industry standard or smth? I just got it from a random repo and have also used it in @lackbot too
-  const thread_ts = event.thread_ts;
+  const thread_ts = event.thread_ts;  // so a very good thing I figured from uilding previous slackbots is that I can use this for making it thread, IF pinged in a thread but sends to main channel if pinged in a parent message(since it doesnt have a timestamp!)
   try {
-    await client.chat.postEphemeral({
+    await client.chat.postEphemeral({     // app mention by default sends a public message so poseEphemeral basically means private
       text: `:black-hole: better than lackbot btw :cat_laugh:`,
       channel: event.channel,
       user: event.user,
-      thread_ts: event.ts
+      thread_ts: thread_ts,
     });
     
     if (prompt === "") {
       await say({
         text: "_Hii_ :hii: whassup :3c:",
-        thread_ts: event.ts
+        thread_ts: thread_ts,
       });
     }
     else {
-      
+      try {
+
+      }
+      catch {
+        await say ({
+          
+        });
+      }
     };
   }
   catch (err) {
-    
+    await client.chat.postEphemeral({
+      text: `Uhhh so fk the AI bro, smhw you even messed up the slack api :uuh:\n\nError: SlackBolt api failed, contact <@U0AE3R4FR3R> if you feel like this is a problem :pf:`
+    })
   }
 });
 
@@ -279,7 +288,7 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
        }
        catch (err) {
         console.log(err);
-        responses = await hcaicall("openai/gpt-6.2-astra", augmentedprompt,(systeminstructions + `Currently being used MODEL IS GPT-6.2-ASTRA ABSOULTE PEAK BTW`));
+        responses = await hcaicall("openai/gpt-6.3-astra", augmentedprompt,(systeminstructions + `Currently being used MODEL IS GPT-6.2-ASTRA ABSOULTE PEAK BTW`));
         await respond({
           text: `_*Claude-Haiku (uwu) 5.5*_ failed :wtf:, switching to _*GPT 6.2 ASTRA*_ :fear-cat:`
         });
