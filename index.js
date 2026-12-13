@@ -151,7 +151,7 @@ app.message(/Mk1A/i, async ({message,say}) => {
   }
 });
 
-  app.message(/output/i, async ({message,say}) => {     // its a running joke in #ship-talkers lmao
+app.message(/output/i, async ({message,say}) => {     // its a running joke in #ship-talkers lmao
     try{
       if (message.subtype === `bot_message`) return;
       await say ({
@@ -171,7 +171,8 @@ app.message(/Mk1A/i, async ({message,say}) => {
 app.command("/baguette-quote", async ({command,ack,respond})  => {
   await ack();
   try {
-    const response = await axios.get("https://zenquotes.io/api/random/");    
+    const api = process.env.API_QUOTE_OF_DAY;
+    const response = await axios.get(`https://zenquotes.io/api/random/${api}`);    
     const quote = response.data[0]; //since it's a array https://docs.zenquotes.io/zenquotes-documentation/
     await respond ({
       text : `${quote.q} \nBy ${quote.a}`,
@@ -245,7 +246,7 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
         hugememorydump += i.memory + "\n";            // here memory is a key value so i.memory is basically acesiing the "value' value of the key
       };
 
-      let augmentedprompt = `
+      augmentedprompt = `
         The memories below are the ones already stored about the user!
         ${hugememorydump}
         
@@ -255,7 +256,7 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
     }
     catch (err) {
       console.log(err);
-      let augmentedprompt = prompt;
+      augmentedprompt = prompt;
     };
     try {
       responses = await hcaicall("openai/gpt-6-luna-pro",augmentedprompt, (systeminstructions + `currently being used model is GPT-6-LUNA-PRO`)); // https://ai.hackclub.com/models/openai/gpt-6-luna-pro
