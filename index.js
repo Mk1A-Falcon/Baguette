@@ -224,8 +224,8 @@ app.event("app_mention", async ({ event,client,say }) => {
 app.command("/baguette-ai", async({command,ack,respond}) => {
   await ack();
   const prompt = command.text;    // Anything written after the command is "command.text" if we were to use something which uses more than one reference(argument) then we split this part
-  let augmentedprompt = prompt;
   let responses;
+  let augmentedprompt;
 
   await respond({                 // sends a basic confirmation that the app is working/ has registered the command
     text: `:happy_ping_sock:`
@@ -238,20 +238,25 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
   }
   else {
     // ai part
-    let hugememorydump = "";
-    const memories = gitmemory(command.user_id);    // gitmemory returns a list that has dictionaries inside
-    for (const i of memories) {                     // we gonna acess those dictionaries by iterating through the list And the dict at the same time
-      hugememorydump += i.memory + "\n";            // here memory is a key value so i.memory is basically acesiing the "value' value of the key
+    try {
+      let hugememorydump = "";
+      const memories = gitmemory(command.user_id);    // gitmemory returns a list that has dictionaries inside
+      for (const i of memories) {                     // we gonna acess those dictionaries by iterating through the list And the dict at the same time
+        hugememorydump += i.memory + "\n";            // here memory is a key value so i.memory is basically acesiing the "value' value of the key
+      };
+
+      let augmentedprompt = `
+        The memories below are the ones already stored about the user!
+        ${hugememorydump}
+        
+        The next prompt is the latest prompt asked by the user!
+        ${prompt}
+      `;
+    }
+    catch (err) {
+      console.log(err);
+      let augmentedprompt = prompt;
     };
-
-    let augmentedprompt = `
-      The memories below are the ones already stored about the user!
-      ${hugememorydump}
-      
-      The next prompt is the latest prompt asked by the user!
-      ${prompt}
-    `;
-
     try {
       responses = await hcaicall("openai/gpt-6-luna-pro",augmentedprompt, (systeminstructions + `currently being used model is GPT-6-LUNA-PRO`)); // https://ai.hackclub.com/models/openai/gpt-6-luna-pro
       await respond({
@@ -259,6 +264,7 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
       });
     }
     catch (err) {
+      console.log(err);
       try {
         try {
         responses = await hcaicall("anthropic/claude-haiku-5.5", augmentedprompt,(systeminstructions + `Currently being used model is HAIKU 5.5`));
@@ -270,6 +276,7 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
         });
        }
        catch (err) {
+        console.log(err);
         responses = await hcaicall("openai/gpt-6.2-astra", augmentedprompt,(systeminstructions + `Currently being used MODEL IS GPT-6.2-ASTRA ABSOULTE PEAK BTW`));
         await respond({
           text: `_*Claude-Haiku (uwu) 5.5*_ failed :wtf:, switching to _*GPT 6.2 ASTRA*_ :fear-cat:`
@@ -280,6 +287,7 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
        };
       }
       catch (err) {   // https://aistudio.google.com/docs/models/gemini-3.5-flash-lite
+        console.log(err);
         try {
           responses = await gemaicall("gemini-3.5-flash-lite", augmentedprompt,(systeminstructions + `Currently being used model is Gemini 3.5 Flash Lite.`));
           await respond ({
@@ -290,6 +298,7 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
           })
           }
         catch (err) {
+          console.log(err);
           await respond ({
             text: `:pf: I dont even know how you managed to fail both hcai and google at the same time :igb:\n\nJust go to chatgpt or smth.`
           });
@@ -323,6 +332,7 @@ app.command("/baguette-remember", async ({command,ack,respond}) => {
       };
     }
     catch (err) {
+      console.log(err);
       await respond ({
         text: `Aww man <@U0CAY1S9B1N> had a error trying to insert into the database :nooovanish: \n\nConsider contacting <@U0AE3R4FR3R> if you feel like this is a bug :pf:`
       });
@@ -353,6 +363,7 @@ app.command("/baguette-memories", async ({command,ack,respond}) => {
   };
  }
  catch (err) {
+  console.log(err);
   await respond ({
     text: `Aww man I forgor :3d-sad-emoji:\n\nError: <@U0CAY1S9B1N> faced a error while trying to access the database. Consider contacting <@U0AE3R4FR3R> if you feel like this is a bug....`
   });
