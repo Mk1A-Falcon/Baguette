@@ -225,21 +225,6 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
   await ack();
   const prompt = command.text;    // Anything written after the command is "command.text" if we were to use something which uses more than one reference(argument) then we split this part
   
-  // ai part
-  let hugememorydump = "";
-  const memories = gitmemory(command.user_id);    // gitmemory returns a list that has dictionaries inside
-  for (const i of memories) {                     // we gonna acess those dictionaries by iterating through the list And the dict at the same time
-    hugememorydump += i.memory + "\n";            // here memory is a key value so i.memory is basically acesiing the "value' value of the key
-  };
-  let augmentedprompt = `
-  The memories below are the ones already stored about the user!
-  ${hugememorydump}
-  
-  The next prompt is the latest prompt asked by the user!
-  ${prompt}
-  `;
-
-
   let responses;
 
   await respond({                 // sends a basic confirmation that the app is working/ has registered the command
@@ -252,6 +237,21 @@ app.command("/baguette-ai", async({command,ack,respond}) => {
     });
   }
   else {
+    // ai part
+    let hugememorydump = "";
+    const memories = gitmemory(command.user_id);    // gitmemory returns a list that has dictionaries inside
+    for (const i of memories) {                     // we gonna acess those dictionaries by iterating through the list And the dict at the same time
+      hugememorydump += i.memory + "\n";            // here memory is a key value so i.memory is basically acesiing the "value' value of the key
+    };
+
+    let augmentedprompt = `
+      The memories below are the ones already stored about the user!
+      ${hugememorydump}
+      
+      The next prompt is the latest prompt asked by the user!
+      ${prompt}
+    `;
+    
     try {
       responses = await hcaicall("openai/gpt-6-luna-pro",augmentedprompt, (systeminstructions + `currently being used model is GPT-6-LUNA-PRO`)); // https://ai.hackclub.com/models/openai/gpt-6-luna-pro
       await respond({
