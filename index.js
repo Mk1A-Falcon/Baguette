@@ -57,33 +57,6 @@ async function hcaicall(model,prompt,systeminstructions) {
   return output.choices[0].message.content;   // Added in commit uhh Idk just search it ig (db92eb4)
 };
 
-async function rollingcheck(prompt, systeminstructions) {
-  const models = [
-    {
-      provider : "hcai",
-      model: "gemini-3.5-flash-lite"
-    },
-    {
-      provider: "hcai",
-      model: "openai/gpt-6-luna-pro"
-    },
-    {
-      provider: "hcai",
-      model: "anthropic/claude-haiku-5.5"
-    },
-    {
-      provider: "hcai",
-      model: "openai/gpt-6.3-astra"
-    },
-    {
-      provider: "gemini",
-      model: "gemini-3.5-flash-lite"
-    }
-  ]
-};
-
-
-
 // commands start here
 app.command("/baguette-ping", async ({command,ack,respond}) => {
   const start = Date.now();
