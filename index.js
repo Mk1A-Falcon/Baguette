@@ -310,22 +310,30 @@ app.command("/baguette-remember", async ({command,ack,respond}) => {
     });
   }
   else {
-    const output = savememory(
-      command.channel_id,
-      command.user_id,
-      memoryto
-    );
-    if (output.changes===1) {
+    try{
+      const output = savememory(
+        command.channel_id,
+        command.user_id,
+        memoryto
+      );
+      if (output.changes===1) {
+        await respond ({
+          text: `*Memory Inserted Succesfully!* :happi:\n\n_New Memory added to user_ <@${command.user_id}> : "${memoryto}"\n_Time to sell this data to third parties_ :thumbs-up:`
+        });
+      };
+    }
+    catch (err) {
       await respond ({
-        text: `*Memory Inserted Succesfully!* :happi:\n\n_New Memory added to user_ <@${command.user_id}> : "${memoryto}"\n_Time to sell this data to third parties_ :thumbs-up:`
+        text: `Aww man <@U0CAY1S9B1N> had a error trying to insert into the database :nooovanish: \n\nConsider contacting <@U0AE3R4FR3R> if you feel like this is a bug :pf:`
       });
     };
-  }
+  };
 });
 
 app.command("/baguette-memories", async ({command,ack,respond}) => {
   await ack();
   
+  try {
   const memories = gitmemory(command.user_id);
   let idandmemories = "";
 
@@ -343,6 +351,12 @@ app.command("/baguette-memories", async ({command,ack,respond}) => {
       text: `So far I have sold all this data about you to random third parties :thumbs-up:\n\n${idandmemories}`
     });
   };
+ }
+ catch (err) {
+  await respond ({
+    text: `Aww man I forgor :3d-sad-emoji:\n\nError: <@U0CAY1S9B1N> faced a error while trying to access the database. Consider contacting <@U0AE3R4FR3R> if you feel like this is a bug....`
+  });
+ };
 });
 
 app.command("/baguette-forget", async ({command,ack,respond}) => {
@@ -364,12 +378,13 @@ app.command("/baguette-forget", async ({command,ack,respond}) => {
       });
     }
     else {
-        await respond({
-          text : `:huh3d: Okay so it did not get deleted for some reason :uuh: dw it's safe here with me :thumbs-up: and the third parties ofc. :sillybleh:`
-        });
+      await respond({
+        text : `:huh3d: Okay so it did not get deleted for some reason :uuh: dw it's safe here with me :thumbs-up: and the third parties ofc. :sillybleh:`
+      });
     };
   }
   catch (err) {
+    console.log(err);
     await respond ({
       text : `<@U0CAY1S9B1N> had a error accesing the database :nooovanish:\n\nConsider contacting <@U0AE3R4FR3R> if you feel like this is a bug....`
     });
